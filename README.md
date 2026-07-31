@@ -11,6 +11,7 @@ This repository currently ships these active skills:
 | Skill | Best for |
 |-------|----------|
 | [complete-guide-course-builder](./skills/complete-guide-course-builder/) | Converting any GitHub open-source repository into a full Thai Complete Guide course with repository analysis, complete lessons, exercises, solutions, AI prompts, and branch checkpoints |
+| [monthly-git-work-report](./skills/monthly-git-work-report/) | Creating monthly Git work reports grouped by person and day, with commit-backed summaries and estimated hours and overtime. |
 | [surrealdb-typescript](./skills/surrealdb-typescript/) | Building or reviewing TypeScript/JavaScript code that uses the SurrealDB v2 SDK |
 
 ## Install from this Repository
@@ -74,6 +75,7 @@ npx skills add seenark/skills --all
 | Skill | Description |
 |-------|-------------|
 | [complete-guide-course-builder](./skills/complete-guide-course-builder/) | Converts a GitHub open-source repository into a full Thai Complete Guide course with repository analysis, module planning, complete lesson files, exercises, solutions, common mistakes, AI coding prompts, branch checkpoints, testing, production, and deployment guidance |
+| [monthly-git-work-report](./skills/monthly-git-work-report/) | Creating monthly Git work reports grouped by person and day, with commit-backed summaries and estimated hours and overtime. |
 | [surrealdb-typescript](./skills/surrealdb-typescript/) | Comprehensive type-safe guide for the SurrealDB v2 TypeScript SDK: connection management, CRUD query builders, expression helpers, parameterized queries, transactions, live queries, value types, and full-stack patterns |
 
 ## Installation Scope
