@@ -1,0 +1,14 @@
+{
+  "name": "seenark-skills",
+  "version": "1.0.0",
+  "description": "Seenark's agent skills for software engineering and developer workflows.",
+  "author": {
+    "name": "Seenark"
+  },
+  "repository": "https://github.com/seenark/skills",
+  "license": "MIT",
+  "skills": [
+    "./skills/monthly-git-work-report",
+    "./skills/surrealdb-typescript"
+  ]
+}
