@@ -9,6 +9,7 @@
   "license": "MIT",
   "skills": [
     "./skills/monthly-git-work-report",
-    "./skills/surrealdb-typescript"
+    "./skills/surrealdb-typescript",
+    "./skills/learning-from-codebases"
   ]
 }
