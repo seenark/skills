@@ -1,7 +1,7 @@
 ---
 name: learning-from-codebases
 disable-model-invocation: true
-description: Turn a pinned local open-source repository into a source-grounded, hands-on learning course with incremental lessons, prompts and tool analysis, tests, quizzes, diagrams, and Fumadocs pages.
+description: Use when a learner wants to study a pinned local open-source repository and the work must cover source behavior, prompts, tools, configuration, tests, failure paths, and a rendered course page.
 ---
 
 # Learning from Codebases
@@ -18,6 +18,12 @@ Source Crawl → Course Proposal → Learner Approval
 ```
 
 The markdown Lesson Artifact is the source of truth. The learner must understand important code **and** non-code behavior: prompts, tool descriptions and contracts, configuration, schemas, documentation, tests, evaluations, and failure policies. Use evidence before inference, review before rendering, and learner questions as maintenance input.
+
+## Claim and language discipline
+
+- Define every unfamiliar English technical term in the Course Language at first use. Keep exact symbol names, paths, flags, tool names, and protocol fields unchanged so the learner can search the pinned source.
+- Label claim type in the Research Bundle and learner-facing prose: **Observed** (source or command evidence), **External rationale** (official external source), or **Inference** (interpretation not stated by the source). Never present an inference as source intent.
+- A command's intended safety is not its observed result. A prerequisite, import, or module-link failure can occur before the flag or branch being taught; report that boundary explicitly.
 
 ## Invocation contract
 
@@ -102,6 +108,16 @@ Use specialized review agents in parallel. Review agents report; one Synthesis A
 
 **Done when:** the Synthesis Agent has resolved every review finding it can resolve from evidence, and the `.md` contains no unlabeled inference or missing required section.
 
+### Claim and experiment contract
+
+For every command-based Lesson Test or smoke experiment:
+
+1. State prerequisites, pinned revision, dependencies, and the exact command.
+2. Trace the relevant startup boundary: wrapper → imports/module linking → `main()`/parser → runtime/provider.
+3. If the command fails before `main()` or before the branch under discussion, report the actual failure and do not attribute later behavior to that run.
+4. Distinguish an observed result from a conditional result: “with generated data present, `--version` exits early” is not the same claim as “this missing-data checkout reached `--version`.”
+5. State what the test proves and does not prove, including provider calls, credential completeness, sandboxing, and generated-data availability.
+
 ### 5. Review content before rendering
 
 Run **Content Review** before producing `.mdx`:
@@ -116,6 +132,8 @@ Run **Content Review** before producing `.mdx`:
 - Course Language and technical vocabulary;
 - complete quiz answer explanations;
 - concise, useful external links.
+- First-use English technical terms have a learner-facing definition in the Course Language; identifiers remain exact.
+- Every expected observation is tied to an observable source predicate or command result, and unsupported intent is labeled as inference.
 
 If content is missing, fix `.md`, rerun the affected review, and review again. Do not repair missing content only in `.mdx`.
 
@@ -138,6 +156,12 @@ Fix content in `.md` and regenerate when the problem is semantic. Fix rendering 
 
 **Done when:** `.mdx` renders as a readable page and Presentation Review finds no material omission or blocking readability defect.
 
+Before declaring the rendered page complete:
+
+- Treat canonical `.md` as the only semantic source of truth. The generated `.mdx` may change frontmatter and remove the canonical H1 for the route, but must not add, omit, or silently rewrite body content.
+- Compare canonical and generated bodies after that intentional frontmatter/H1 transformation. Verify code blocks, commands, paths, flags, quiz answers, diagrams, links, and stable Lesson Reference/slug.
+- Review the actual route with browser/DOM inspection when a preview server is available. A Markdown parse or build check alone is not Presentation Review. If a stale server or renderer is running, coordinate ownership and restart/replace it before checking the page.
+
 ### 7. Obtain Learner Approval
 
 Present the reviewed `.md`, the rendered Fumadocs page, changed-file summary, and only the concise concerns the learner needs to know. The learner approves the Lesson before it becomes the accepted current Lesson.
@@ -147,6 +171,8 @@ The learner chooses preferences and scope. Research agents resolve factual disag
 If the learner requests changes, return to the smallest affected step, update `.md`, rerun targeted review, regenerate `.mdx`, and request approval again.
 
 After approval, show changed files and a proposed commit message. Ask whether to commit; never auto-commit.
+
+If a previously approved Lesson changes in any way that can alter learner understanding—including terminology definitions, source-vs-inference labels, test meaning, boundaries, diagrams, or answer explanations—request renewed Learner Approval. Do not classify a semantic change as harmless merely because the diff is lexical or documentation-only.
 
 **Done when:** explicit Learner Approval exists for the current Lesson, or the learner has requested a documented revision.
 
@@ -189,11 +215,15 @@ Learner Approval when meaning changed
 
 Preserve the stable Lesson Reference. If a gap deserves a new Lesson, append a new stable ID without renumbering existing Lessons. If later Lessons depend on the change, update only their affected Connect the Dots or coverage entries.
 
+A reusable clarification about terminology, causal rationale, test scope, or source-vs-inference boundaries is a Coverage Gap when it can help future learners. Research it when needed, update the Research Bundle and canonical `.md`, run targeted Content Review, regenerate and review `.mdx`, then request approval again when meaning changed. Do not leave the durable answer only in chat.
+
 **Done when:** the learner's reusable answer exists in canonical markdown, the rendered page agrees, and any required reapproval is complete.
 
 ## Specialist handoff contract
 
 Use one focused subagent per independent review domain. Reviewers must be read-only and return findings with evidence, severity, and a concrete correction. The Synthesis Agent is the sole writer of the draft `.md`; the renderer is the sole writer of generated `.mdx`. Never ask multiple agents to edit the same final file concurrently.
+
+Before dispatching writers, name the sole owner of each final artifact. Confirm that no stale or duplicate writer is still editing that path; stop or coordinate it before the owner writes. Reviewers are read-only. The Synthesis Agent alone writes canonical `.md`; the Renderer alone writes generated `.mdx`.
 
 Suggested parallel reviewers:
 
@@ -220,6 +250,11 @@ Suggested parallel reviewers:
 | “A focused official-source check is enough.” | If the explanation is reusable, update Research Bundle, `.md`, and `.mdx`. |
 | “They did not ask for a docs change.” | A reusable Coverage Gap is an Artifact Maintenance request even when phrased as a question. |
 | “The learner is tired and wants a quick answer.” | Give a concise answer if useful, then still research the reusable gap, amend existing Research Bundle entries, update `.md`, review, regenerate/review `.mdx`, and reapprove when meaning changes. |
+| “It is only a translation, so no research or approval is needed.” | A first-use definition can change learner meaning or expose a source/inference gap; review the affected claim and request approval when meaning changes. |
+| “`--version` or `--offline` proves this smoke command cannot call a provider.” | Trace imports and module linking first. A missing generated file may fail before `main()`; later flag behavior is conditional until the path is reached. |
+| “It is docs-only, so browser review is unnecessary.” | Rendering can lose tables, diagrams, links, quiz separation, or content; inspect the actual route when available. |
+| “The old renderer is already running; reuse it.” | A stale or duplicate renderer can overwrite the canonical result. Establish one writer and verify canonical-to-MDX parity. |
+
 
 ## Red flags — return to the workflow
 
@@ -232,6 +267,11 @@ Suggested parallel reviewers:
 - The learner is asked to choose between unresolved factual interpretations.
 - A polished page is presented before Content Review.
 - A later Lesson is generated before the current Lesson receives Learner Approval.
+- A first-use translation is treated as editorial noise, so source fidelity, inference labels, or Learner Approval are skipped.
+- A smoke result is explained from a later flag even though imports or prerequisites failed first.
+- The generated page is fixed directly instead of repairing canonical `.md` and regenerating.
+- A stale renderer or second writer edits the same `.md`/`.mdx` artifact.
+- Presentation Review checks only Markdown syntax and never opens the actual route.
 
 - A dependent Lesson copies a relevant omission from an earlier Lesson instead of repairing the earlier canonical Artifact first.
 
@@ -258,3 +298,13 @@ Suggested parallel reviewers:
 - Letting a review agent silently overwrite the Synthesis Agent's draft.
 - Asking the learner to resolve factual uncertainty.
 - Saving every subagent transcript instead of the useful course content.
+
+## Verification gate for maintained lessons
+
+Before requesting Learner Approval after any semantic maintenance:
+
+1. Run the targeted source-fidelity and learning-quality reviews against the changed canonical `.md`.
+2. Regenerate `.mdx` from that `.md`; do not hand-repair semantic omissions in the generated page.
+3. Compare canonical/generated content and stable metadata.
+4. Review the actual Fumadocs route when available, including diagrams, tables, code blocks, links, quiz/answer separation, and navigation.
+5. Present the reviewed `.md`, rendered page, changed-file summary, and only unresolved concerns. Do not claim approval or commit automatically.
