@@ -6,13 +6,14 @@ Curated agent skills for the open skills ecosystem.
 Supports **OpenCode**, **Claude Code**, **Codex**, **Cursor**, and [50 more](#supported-agents).
 <!-- agent-list:end -->
 
-This repository currently ships three production-ready skills:
+This repository currently ships four production-ready skills:
 
 | Skill | Best for |
 |-------|----------|
 | [surrealdb-typescript](./skills/surrealdb-typescript/) | Building or reviewing TypeScript/JavaScript code that uses the SurrealDB v2 SDK |
-| [rebuild-to-learn](./skills/rebuild-to-learn/) | Turning a repository into a stateful, hands-on learning course with durable progress tracking |
-| [lesson-generator](./skills/lesson-generator/) | Generating pinned, self-contained Obsidian source-code courses with lesson plans, exercises, self-checks, and validation |
+| [rebuild-to-learn](./skills/rebuild-to-learn/) | Turning a repository into a stateful, hands-on learning course |
+| [lesson-generator](./skills/lesson-generator/) | Generating pinned, self-contained Obsidian source-code courses |
+| [youtube-transcript-reconstruction](./skills/youtube-transcript-reconstruction/) | Reconstructing YouTube transcripts from captions and independent local Whisper evidence |
 
 ## Install from this Repository
 
@@ -80,6 +81,7 @@ npx skills add seenark/skills --all
 | [surrealdb-typescript](./skills/surrealdb-typescript/) | Comprehensive type-safe guide for the SurrealDB v2 TypeScript SDK: connection management, CRUD query builders, expression helpers, parameterized queries, transactions, live queries, value types, and full-stack patterns |
 | [rebuild-to-learn](./skills/rebuild-to-learn/) | Stateful repository-learning workflow that teaches by rebuilding simplified mechanisms first, then comparing them against production code while recording demonstrated understanding |
 | [lesson-generator](./skills/lesson-generator/) | Generates pinned-version Obsidian Markdown source-code courses with plan confirmation, 15-section lessons, runnable exercises, self-check tables, anti-patterns, mini projects, support docs, and acceptance validation |
+| [youtube-transcript-reconstruction](./skills/youtube-transcript-reconstruction/) | Provenance-preserving YouTube caption/Whisper reconstruction with deterministic alignment, semantic reconciliation, and a fail-closed quality gate |
 
 ## Installation Scope
 

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["scripts"]
+
+[project]
+name = "youtube-transcript-reconstruction"
+version = "0.1.0"
+description = "Provenance-preserving YouTube transcript reconstruction pipeline"
+requires-python = ">=3.11"
+dependencies = [
+  "faster-whisper>=1.1,<2",
+  "pydantic>=2,<3",
+  "webvtt-py>=0.5,<1",
+  "yt-dlp>=2025.1,<2027",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8,<9",
+]
+
+[tool.pytest.ini_options]
+markers = [
+  "integration: requires network, downloaded media, and local ASR",
+]
+testpaths = ["tests"]

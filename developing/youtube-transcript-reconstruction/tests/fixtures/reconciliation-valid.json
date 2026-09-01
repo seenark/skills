@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "video_id": "dBHOEIqqijU",
+  "config_key": "0000000000000000",
+  "input_hashes": {
+    "metadata": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "aligned": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "prompt": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "decisions": [
+    {
+      "id": 1,
+      "text": "Puma Nitro",
+      "status": "exact",
+      "confidence": "high",
+      "corrections": [],
+      "candidates": [],
+      "flags": [],
+      "readable_group": 0
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "video_id": "dBHOEIqqijU",
+  "config_key": "0000000000000000",
+  "source_mode": "both",
+  "segments": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 1.0,
+      "text": "Puma Nitro",
+      "sources": {
+        "youtube": [
+          {"id": 0, "start": 0.0, "end": 1.0, "text": "Puma Nitro", "words": []}
+        ],
+        "whisper": [
+          {"id": 0, "start": 0.0, "end": 1.0, "text": "Puma Nitro", "words": []}
+        ]
+      },
+      "flags": [],
+      "numeric_claims": [],
+      "readable_group": 0
+    }
+  ]
+}
