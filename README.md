@@ -17,6 +17,7 @@ This repository currently ships these active skills:
 | [rebuild-to-learn](./skills/rebuild-to-learn/) | Turning a repository into a stateful, hands-on learning course |
 | [lesson-generator](./skills/lesson-generator/) | Generating pinned, self-contained Obsidian source-code courses |
 | [youtube-transcript-reconstruction](./skills/youtube-transcript-reconstruction/) | Reconstructing YouTube transcripts from captions and independent local Whisper evidence |
+| [meeting-recording-extract](./skills/meeting-recording-extract/) | Turning a long meeting or screen recording into a timestamped transcript and deduplicated screen frames an agent can read |
 
 ## Install from this Repository
 
