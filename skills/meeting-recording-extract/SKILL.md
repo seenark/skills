@@ -16,10 +16,8 @@ Put everything under `<video dir>/extracted/`. Run any job longer than a minute 
 3. **Frames**: sample every 10 s, keep only changed screens, log timestamps:
    `ffmpeg -nostdin -y -i IN -an -vf "fps=1/10,mpdecimate=hi=768:lo=512:frac=0.1,showinfo,scale=1280:-1" -fps_mode vfr -q:v 4 frames/f_%05d.jpg 2> frames.log`
    Then rename each file to `tHH-MM-SS.jpg` using the n-th `pts_time` in `frames.log` (`pts_time` is already seconds), and write `frames/INDEX.md`. Done when the file count equals the pts count.
-4. **Transcript**: Thai audio → `scripts/transcribe_openthai.py` (local, CPU, ~1 min per 2 h). It writes `transcript.md` as `[hh:mm:ss] text` per ≤20 s piece. Other languages → `uvx --from mlx-whisper mlx_whisper audio.wav --model mlx-community/whisper-large-v3-mlx --output-format all --output-dir transcript`.
-5. **Compare** on a sample from the 1 h mark: if the transcript misses the project's own terms, run a second engine and reconcile (step 6).
-6. **Reconcile** (when quality matters): split both transcripts by time window, hand each window to a subagent with the project glossary, ask for one merged, spaced, term-corrected text per window. Done when every window of the recording has a merged block.
-7. **README.md** in the folder: file list, engine used, "match a transcript time to the nearest frame at or before it".
+4. **Transcript**: Thai audio → `scripts/transcribe_openthai.py` (local, CPU, ~1 min per 2 h). It writes `transcript.md` as `[hh:mm:ss] text` per ≤20 s piece. Other languages → `uvx --from mlx-whisper mlx_whisper audio.wav --model mlx-community/whisper-large-v3-mlx --output-format all --output-dir transcript`. Keep one transcript; delete other engines' output.
+5. **README.md** in the folder: file list, engine used, "match a transcript time to the nearest frame at or before it".
 
 ## Engine facts
 
